@@ -1266,7 +1266,10 @@ func UpdateLogLevel(level string) error {
 // {"reason":"FEATURE_NOT_SUPPORTED","message":"This version of Kiro is no
 // longer supported..."}. Keep this in step with a current Kiro IDE release
 // (see https://kiro.dev/changelog/); it needs periodic bumping.
-const defaultKiroVersion = "1.4.121"
+// AWS also sends deprecation notices for older IDE/CLI versions and cuts them
+// off after a deadline (e.g. IDE 0.11.133-0.12.291 and CLI 1.28.2-2.5.0 stop
+// connecting after 2027-01-15), so stay on a recent release.
+const defaultKiroVersion = "1.7.25"
 
 // legacyKiroVersion was the built-in default before the upstream version gate
 // started rejecting it. Configs that pinned this value must be migrated to the
